@@ -1,3 +1,6 @@
+// //scape protocol - Copyright (C) 2026 Giovanna Cardoso Takingami
+// Licensed under the GNU GPL v3.0. See the LICENSE file for details.
+
 const instruction = document.querySelector(".game-instruction");
 const walkingSprites = [
   "./assets/images/characters/FalkronWalkingA.png",
