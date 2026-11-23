@@ -30,4 +30,10 @@ Este jogo nasceu junto com a holding page do Falkron, em `falkron.com.br`, como 
 
 ## Licença
 
-Todos os direitos reservados.
+Copyright © 2026 Giovanna Cardoso Takingami
+
+O **código-fonte** deste projeto (HTML, CSS e JavaScript) está licenciado sob a [GNU General Public License v3.0](LICENSE).
+
+O **mascote do Falkron**, os sprites, as imagens e o storyboard (pasta `assets`), assim como o nome e a identidade visual do Falkron, **não** estão incluídos nessa licença: todos os direitos reservados.
+
+Para usar o código em projetos de código fechado ou comerciais sob outros termos, entre em contato.
