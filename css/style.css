@@ -345,7 +345,7 @@ main {
 
 .game-scene__character {
   position: absolute;
-  bottom: clamp(80px, 12vh, 115px);
+  bottom: 6vw;
   left: 6%;
   width: clamp(140px, 9vw, 200px);
   z-index: 5;

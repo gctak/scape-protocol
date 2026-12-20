@@ -43,7 +43,7 @@ let dronePosition = -350;
 const drone = document.querySelector(".game-scene__obstacle--drone");
 const key = document.querySelector(".game-instruction__key");
 const instructionText = document.querySelector(".game-instruction__text");
-let characterGroundPosition = parseFloat(getComputedStyle(character).bottom);
+let characterGroundPosition;
 let activeObstacle = "mine";
 let speedRatio = 1;
 
@@ -123,6 +123,7 @@ function startScore() {
 }
 
 function jump() {
+  characterGroundPosition = parseFloat(getComputedStyle(character).bottom);
   startTime = performance.now();
   isJumping = true;
   //Altera a sprite do personagem
@@ -137,7 +138,7 @@ function loopJump(now) {
   const progress = timePassed / jumpTotalTime;
   const extraHeight = maximumJumpHeight * 4 * progress * (1 - progress);
   if (progress >= 1) {
-    character.style.bottom = `${characterGroundPosition}px`;
+    character.style.bottom = "";
     isJumping = false;
   } else {
     character.style.bottom = `${characterGroundPosition + extraHeight}px`;
