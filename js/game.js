@@ -123,6 +123,7 @@ function startScore() {
 }
 
 function jump() {
+  if (isJumping) return;
   characterGroundPosition = parseFloat(getComputedStyle(character).bottom);
   startTime = performance.now();
   isJumping = true;
