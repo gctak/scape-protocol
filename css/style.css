@@ -340,7 +340,7 @@ main {
   position: relative;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .game-scene__character {

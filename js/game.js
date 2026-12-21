@@ -260,6 +260,7 @@ function moveDrone() {
 document.addEventListener("keydown", (event) => {
   if (isGameOver) return;
   if (event.code === "Space") {
+    event.preventDefault();
     if (!gameStarted) {
       gameStarted = true;
       //Some a instrução
@@ -285,6 +286,7 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("keydown", (event) => {
   if (isGameOver) return;
   if (event.code === "ArrowDown") {
+    event.preventDefault();
     isDown = true;
   }
 });
