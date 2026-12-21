@@ -45,6 +45,7 @@ const instructionText = document.querySelector(".game-instruction__text");
 let characterGroundPosition;
 let activeObstacle = "mine";
 let speedRatio = 1;
+const referenceWidth = 1920;
 
 function walk() {
   changeSprites();
@@ -99,7 +100,7 @@ function moveCharacter() {
 
 function moveGround() {
   if (!isGameOver) {
-    const deltaPercent = (worldSpeed / (window.innerWidth * 2)) * 100;
+    const deltaPercent = (worldSpeed / (referenceWidth * 2)) * 100;
     groundPosition -= deltaPercent;
     if (groundPosition <= -50) {
       groundPosition = 0;
@@ -159,8 +160,8 @@ function spawnObstacle() {
 
 function moveMine() {
   if (activeObstacle === "mine") {
-    minePosition += worldSpeed;
-    mine.style.right = minePosition + "px";
+    minePosition += (worldSpeed * window.innerWidth) / referenceWidth;
+    mine.style.transform = `translateX(${-minePosition}px)`;
     if (minePosition >= window.innerWidth) {
       activeObstacle = null;
       setTimeout(
@@ -215,8 +216,8 @@ function checkCollision(element1, element2) {
 
 function moveDrone() {
   if (activeObstacle === "drone") {
-    dronePosition += worldSpeed;
-    drone.style.right = dronePosition + "px";
+    dronePosition += (worldSpeed * window.innerWidth) / referenceWidth;
+    drone.style.transform = `translateX(${-dronePosition}px)`;
     if (dronePosition >= window.innerWidth) {
       activeObstacle = null;
       setTimeout(

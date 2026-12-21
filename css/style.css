@@ -358,15 +358,17 @@ main {
 .game-scene__obstacle--mine {
   height: 2.6vw;
   bottom: 5.5vw;
-  right: -5vw;
+  right: 0;
   z-index: 5;
+  transform: translateX(100%);
 }
 
 .game-scene__obstacle--drone {
   height: 7.8vw;
   bottom: 15.8vw;
-  right: -8vw;
+  right: 0;
   z-index: 6;
+  transform: translateX(100%);
 }
 
 .game-ground {
