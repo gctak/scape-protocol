@@ -30,7 +30,6 @@ const mine = document.querySelector(".game-scene__obstacle--mine");
 let isGameOver = false;
 let walkInterval;
 let scoreInterval;
-const tolerance = 15;
 const restartButton = document.querySelector(".game-over__restart-btn");
 const gameOver = document.querySelector(".game-over");
 const scoreRecordElement = document.querySelector(".game-hud__record");
@@ -60,9 +59,7 @@ function changeSprites() {
   const sprites = isDown ? downSprites : walkingSprites;
   if (!isJumping) {
     //Altera a proporção do personagem dependendo das sprites a serem usadas
-    character.style.width = isDown
-      ? "clamp(180px, 13vw, 220px)"
-      : "clamp(140px, 9vw, 230px)";
+    character.style.width = isDown ? "11.46vw" : "9vw";
     walkFrame = (walkFrame + 1) % 2;
     character.src = sprites[walkFrame];
   }
@@ -131,7 +128,7 @@ function jump() {
   //Altera a sprite do personagem
   character.src = "./assets/images/characters/FalkronJumping.png";
   //Altera a proporção do personagem
-  character.style.width = "clamp(130px, 10vw, 160px)";
+  character.style.width = "8.33vw";
   requestAnimationFrame(loopJump);
 }
 
@@ -176,7 +173,7 @@ function moveMine() {
   if (checkCollision(character, mine)) {
     isGameOver = true;
     character.src = "./assets/images/characters/FalkronGameOverMine.png";
-    character.style.width = "clamp(160px, 12vw, 210px)";
+    character.style.width = "10.94vw";
     character.style.bottom = `${characterGroundPosition - 5}px`;
     //O personagem para de andar
     clearInterval(walkInterval);
@@ -204,6 +201,7 @@ function randomNumber(min, max) {
 }
 
 function checkCollision(element1, element2) {
+  const tolerance = (window.innerWidth * 0.78) / 100;
   const rect1 = element1.getBoundingClientRect();
   const rect2 = element2.getBoundingClientRect();
   return !(
@@ -231,7 +229,7 @@ function moveDrone() {
   if (checkCollision(character, drone)) {
     isGameOver = true;
     character.src = "./assets/images/characters/FalkronGameOverDrone.png";
-    character.style.width = "clamp(190px, 30vh, 245px)";
+    character.style.width = "12.76vw";
     character.style.bottom = `${characterGroundPosition - 5}px`;
     //O personagem para de andar
     clearInterval(walkInterval);
