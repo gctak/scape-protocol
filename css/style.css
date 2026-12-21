@@ -363,9 +363,9 @@ main {
 }
 
 .game-scene__obstacle--drone {
-  height: 150px;
-  bottom: 32vh;
-  right: -350px;
+  height: 7.8vw;
+  bottom: 15.8vw;
+  right: -8vw;
   z-index: 6;
 }
 

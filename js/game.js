@@ -39,7 +39,7 @@ if (bestScore !== 0) {
   scoreRecordElement.classList.remove("hidden");
   scoreRecordElement.textContent = bestScore.toString().padStart(5, "0");
 }
-let dronePosition = -350;
+let dronePosition;
 const drone = document.querySelector(".game-scene__obstacle--drone");
 const key = document.querySelector(".game-instruction__key");
 const instructionText = document.querySelector(".game-instruction__text");
@@ -150,9 +150,11 @@ function loopJump(now) {
 function spawnObstacle() {
   if (Math.random() < 0.5) {
     activeObstacle = "mine";
+    minePosition = -mine.getBoundingClientRect().width;
     moveMine();
   } else {
     activeObstacle = "drone";
+    dronePosition = -drone.getBoundingClientRect().width;
     moveDrone();
   }
 }
@@ -163,8 +165,6 @@ function moveMine() {
     mine.style.right = minePosition + "px";
     if (minePosition >= window.innerWidth) {
       activeObstacle = null;
-      //Reseta a posição da mina
-      minePosition = -mine.getBoundingClientRect().width;
       setTimeout(
         () => {
           spawnObstacle();
@@ -220,8 +220,6 @@ function moveDrone() {
     drone.style.right = dronePosition + "px";
     if (dronePosition >= window.innerWidth) {
       activeObstacle = null;
-      //Reseta a posição do drone
-      dronePosition = -350;
       setTimeout(
         () => {
           spawnObstacle();
