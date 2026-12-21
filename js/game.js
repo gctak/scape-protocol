@@ -25,7 +25,7 @@ const downSprites = [
   "./assets/images/characters/FalkronDownB.png",
 ];
 let isDown = false;
-let minePosition = -150;
+let minePosition;
 const mine = document.querySelector(".game-scene__obstacle--mine");
 let isGameOver = false;
 let walkInterval;
@@ -80,6 +80,7 @@ function moveCharacter() {
       groundMoving = true;
       moveGround();
       //Mina começa a se movimentar
+      minePosition = -mine.getBoundingClientRect().width;
       moveMine();
       setTimeout(() => {
         if (!isGameOver) {
@@ -163,7 +164,7 @@ function moveMine() {
     if (minePosition >= window.innerWidth) {
       activeObstacle = null;
       //Reseta a posição da mina
-      minePosition = -150;
+      minePosition = -mine.getBoundingClientRect().width;
       setTimeout(
         () => {
           spawnObstacle();
