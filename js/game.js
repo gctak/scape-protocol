@@ -17,7 +17,7 @@ let worldSpeed = 4;
 let score = 0;
 const scoreElement = document.querySelector(".game-hud__score");
 const jumpTotalTime = 1000;
-const maximumJumpHeight = Math.min(window.innerHeight * 0.35, 300);
+let maximumJumpHeight;
 let startTime;
 let isJumping = false;
 const downSprites = [
@@ -123,6 +123,7 @@ function startScore() {
 function jump() {
   if (isJumping) return;
   characterGroundPosition = parseFloat(getComputedStyle(character).bottom);
+  maximumJumpHeight = (window.innerWidth * 15.625) / 100;
   startTime = performance.now();
   isJumping = true;
   //Altera a sprite do personagem
