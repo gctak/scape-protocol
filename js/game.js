@@ -176,7 +176,7 @@ function moveMine() {
     isGameOver = true;
     character.src = "./assets/images/characters/FalkronGameOverMine.png";
     character.style.width = "10.94vw";
-    character.style.bottom = `${characterGroundPosition - 5}px`;
+    character.style.bottom = `${characterGroundPosition - (window.innerWidth * 0.26) / 100}px`;
     //O personagem para de andar
     clearInterval(walkInterval);
     //O score para de contar
@@ -232,7 +232,7 @@ function moveDrone() {
     isGameOver = true;
     character.src = "./assets/images/characters/FalkronGameOverDrone.png";
     character.style.width = "12.76vw";
-    character.style.bottom = `${characterGroundPosition - 5}px`;
+    character.style.bottom = `${characterGroundPosition - (window.innerWidth * 0.26) / 100}px`;
     //O personagem para de andar
     clearInterval(walkInterval);
     //O score para de contar
